@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <meta name="theme-color" content="#3b2216">
-<title>Cuentas de Luis</title>
+<title>El chanchito</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-192.png">
@@ -689,7 +689,7 @@ function avisoNube(){const e=$('#nube');if(e){const[t,o]=txtNube();e.querySelect
 if(CFG){addEventListener('online',()=>{espera=5000;pronto(0)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)pronto(0)});setInterval(()=>{if(!document.hidden)pronto(0)},60000)}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http')&&!window.claude){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='nueva'){NUEVA=true;alDia()}});navigator.serviceWorker.startMessages()}
 /* versión nueva: se aplica sola, solo estando en el inicio, para no cortar lo que se escribe */
-let NUEVA=false;const VER='Versión 2, 27/12/2026';
+let NUEVA=false;const VER='Versión 2.1, 27/12/2026';
 function alDia(){if(!NUEVA||vista!=='inicio'||!$('#modal').hidden)return;NUEVA=false;try{if(Date.now()-(+sessionStorage.getItem('cl-act')||0)<60000)return;sessionStorage.setItem('cl-act',Date.now())}catch(e){return}location.reload()}
 let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(vista==='inicio'||(vista==='entrar'&&!$('#lp')?.value&&document.activeElement?.tagName!=='INPUT'))pintar()});
 
@@ -977,7 +977,7 @@ negocio(){V.per=V.per||'mes';const H=hoy(),dH=new Date(H+'T12:00');
  ${pleg('com','users','Quién me compra más',()=>`<div class="list">${top.map(([id,v],k)=>`<button class="it" data-ver="${id}"><div class="av">${k+1}</div><div class="tx"><span class="n">${esc(cli(+id).n)}</span></div><span class="m">${sol(v)}</span></button>`).join('')||'<div class="empty">Sin ventas en este periodo</div>'}</div>`)}
  ${pleg('deb','coin','Quién me debe más',()=>`<div class="list">${D.clientes.filter(c=>saldo(c.id)>0).sort((x,y)=>saldo(y.id)-saldo(x.id)).slice(0,5).map(c=>{const u=ultPago(c.id);return`<button class="it" data-ver="${c.id}"><div class="av">${esc(c.n[0])}</div><div class="tx"><span class="n">${esc(c.n)}</span><small>${u?'Último pago '+haceDias(u):'Todavía no paga'}</small></div><span class="m red">${sol(saldo(c.id))}</span></button>`}).join('')||'<div class="empty">Nadie te debe. ¡Bien!</div>'}</div>`)}</div>`}},
 
-entrar(){return{html:`<div style="display:grid;place-items:center;padding:34px 0 10px"><img src="icono-192.png" alt="" width="104" height="104" style="border-radius:30px"></div><h1 style="text-align:center">Cuentas de Luis</h1><p class="sub_" style="text-align:center">Entra una sola vez. Después abre directo.</p>
+entrar(){return{html:`<div style="display:grid;place-items:center;padding:34px 0 10px"><img src="icono-192.png" alt="" width="104" height="104" style="border-radius:30px"></div><h1 style="text-align:center">El chanchito</h1><p class="sub_" style="text-align:center">Entra una sola vez. Después abre directo.</p>
  <div class="lbl">Correo</div><input class="txt_" id="lm" type="email" autocomplete="username" autocapitalize="none" value="${esc(V.lm||SES&&SES.mail||'')}"><div class="lbl">Contraseña</div><div class="clv"><input class="txt_" id="lp" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Contraseña"><button type="button" id="vc" data-act="verClave" aria-label="Mostrar contraseña">${ic('eye')}</button></div>
  <p class="red" id="le" role="alert" style="font-weight:700;min-height:24px;margin:12px 2px"></p><button class="btn" id="lb1" data-act="entrar">Entrar</button>${INST?`<button class="btn soft" data-act="instalar">${ic('down')} Instalar en el celular</button>`:''}`}},
 
